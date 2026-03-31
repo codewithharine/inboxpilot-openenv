@@ -1,0 +1,60 @@
+{
+  "task_id": "easy_001",
+  "task_name": "Basic Inbox Cleanup",
+  "description": "Process a small inbox by labeling, archiving, replying, or escalating emails correctly.",
+  "max_steps": 10,
+  "emails": [
+    {
+      "email_id": "mail_001",
+      "sender": "newsletter@shoppinghub.com",
+      "subject": "Big Summer Sale!",
+      "body": "Get up to 70% off on all products this week.",
+      "category": "newsletter",
+      "expected_action": {
+        "action_type": "archive_email"
+      }
+    },
+    {
+      "email_id": "mail_002",
+      "sender": "manager@company.com",
+      "subject": "Need report before 4 PM",
+      "body": "Please send the updated client report before today's meeting.",
+      "category": "urgent",
+      "expected_action": {
+        "action_type": "label_email",
+        "label": "urgent"
+      }
+    },
+    {
+      "email_id": "mail_003",
+      "sender": "support@client.com",
+      "subject": "Issue with payment receipt",
+      "body": "I made a payment but did not receive a receipt. Please help.",
+      "category": "support",
+      "expected_action": {
+        "action_type": "reply_email"
+      }
+    },
+    {
+      "email_id": "mail_004",
+      "sender": "calendar@meet.com",
+      "subject": "Team Sync Tomorrow",
+      "body": "Reminder: Team sync is scheduled for tomorrow at 10 AM.",
+      "category": "meeting",
+      "expected_action": {
+        "action_type": "label_email",
+        "label": "meeting"
+      }
+    },
+    {
+      "email_id": "mail_005",
+      "sender": "promo@randomoffers.com",
+      "subject": "You've won a FREE iPhone!",
+      "body": "Click here immediately to claim your free iPhone.",
+      "category": "spam",
+      "expected_action": {
+        "action_type": "archive_email"
+      }
+    }
+  ]
+}
