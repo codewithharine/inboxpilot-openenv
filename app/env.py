@@ -1,6 +1,7 @@
 from app.models import Email, Observation, Action, StepResult
 from app.tasks import load_task
 from app.rewards import calculate_reward
+from app.graders import grade_task
 
 
 class InboxPilotEnv:
@@ -12,6 +13,7 @@ class InboxPilotEnv:
         self.step_count = 0
         self.max_steps = 10
         self.last_action_result = ""
+        self.action_history = []
 
     def reset(self):
         self.task_data = load_task(self.task_name)
@@ -20,6 +22,7 @@ class InboxPilotEnv:
         self.step_count = 0
         self.max_steps = self.task_data["max_steps"]
         self.last_action_result = "Environment reset successfully"
+        self.action_history = []
         return self._get_observation()
 
     def _get_current_email(self):
@@ -51,11 +54,13 @@ class InboxPilotEnv:
         )
 
     def step(self, action: Action):
+        if self.task_data is None:
+            self.reset()
+
         self.step_count += 1
         current_email = next((email for email in self.emails if email.email_id == action.email_id), None)
 
         if not current_email or current_email.status != "pending":
-            self.last_action_result = "Invalid action: email not found or already handled"
             return StepResult(
                 observation=self._get_observation(),
                 reward=-0.3,
@@ -73,7 +78,7 @@ class InboxPilotEnv:
             elif action.action_type == "reply_email":
                 is_correct = bool(action.reply_text and len(action.reply_text.strip()) > 5)
             elif action.action_type == "escalate_email":
-                is_correct = action.to_team == expected.get("to_team", action.to_team)
+                is_correct = action.to_team == expected.get("to_team")
             else:
                 is_correct = True
 
@@ -87,10 +92,24 @@ class InboxPilotEnv:
 
         self.last_action_result = "Correct action taken" if is_correct else "Incorrect or risky action"
 
+        # IMPORTANT: store action BEFORE grading
+        self.action_history.append({
+            "email_id": action.email_id,
+            "action_type": action.action_type,
+            "label": action.label,
+            "to_team": action.to_team,
+            "reply_text": action.reply_text,
+            "is_correct": is_correct
+        })
+
         done = (
             all(email.status == "handled" for email in self.emails)
             or self.step_count >= self.max_steps
         )
+
+        final_score = None
+        if done:
+            final_score = grade_task(self.emails, self.action_history)
 
         return StepResult(
             observation=self._get_observation(),
@@ -98,7 +117,8 @@ class InboxPilotEnv:
             done=done,
             info={
                 "step_count": self.step_count,
-                "task_name": self.task_data["task_name"]
+                "task_name": self.task_data["task_name"],
+                "final_score": final_score
             }
         )
 
@@ -108,5 +128,6 @@ class InboxPilotEnv:
             "step_count": self.step_count,
             "max_steps": self.max_steps,
             "emails": [email.dict() for email in self.emails],
-            "last_action_result": self.last_action_result
+            "last_action_result": self.last_action_result,
+            "action_history": self.action_history
         }

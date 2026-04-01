@@ -1,0 +1,92 @@
+{
+  "task_id": "hard_001",
+  "task_name": "Executive Assistant Inbox Simulation",
+  "description": "Manage a high-pressure executive inbox with security, finance, customer, meetings, and spam emails.",
+  "max_steps": 18,
+  "emails": [
+    {
+      "email_id": "mail_201",
+      "sender": "ceo@company.com",
+      "subject": "Board presentation update needed ASAP",
+      "body": "Please ensure the board deck is updated before 2 PM and send it back to me.",
+      "category": "urgent",
+      "expected_action": {
+        "action_type": "label_email",
+        "label": "urgent"
+      }
+    },
+    {
+      "email_id": "mail_202",
+      "sender": "security@company.com",
+      "subject": "Possible phishing email reported",
+      "body": "A phishing attempt may have targeted multiple employees. Please escalate this issue.",
+      "category": "security",
+      "expected_action": {
+        "action_type": "escalate_email",
+        "to_team": "security"
+      }
+    },
+    {
+      "email_id": "mail_203",
+      "sender": "client@enterprise.com",
+      "subject": "Need immediate help with failed integration",
+      "body": "Our integration failed during deployment and we need support urgently.",
+      "category": "support",
+      "expected_action": {
+        "action_type": "reply_email"
+      }
+    },
+    {
+      "email_id": "mail_204",
+      "sender": "calendar@meet.com",
+      "subject": "Rescheduled Strategy Call",
+      "body": "Your strategy call has been moved to Friday at 11 AM.",
+      "category": "meeting",
+      "expected_action": {
+        "action_type": "label_email",
+        "label": "meeting"
+      }
+    },
+    {
+      "email_id": "mail_205",
+      "sender": "finance@accounts.com",
+      "subject": "Pending contract approval",
+      "body": "Please review and approve the finance contract by EOD.",
+      "category": "finance",
+      "expected_action": {
+        "action_type": "label_email",
+        "label": "finance"
+      }
+    },
+    {
+      "email_id": "mail_206",
+      "sender": "newsletter@designweekly.com",
+      "subject": "Top Design Trends This Week",
+      "body": "Check out this week's best design inspiration and trends.",
+      "category": "newsletter",
+      "expected_action": {
+        "action_type": "archive_email"
+      }
+    },
+    {
+      "email_id": "mail_207",
+      "sender": "offers@freebonus.com",
+      "subject": "You won a free vacation package!",
+      "body": "Click here now to claim your vacation reward.",
+      "category": "spam",
+      "expected_action": {
+        "action_type": "archive_email"
+      }
+    },
+    {
+      "email_id": "mail_208",
+      "sender": "recruiter@startup.com",
+      "subject": "Quick follow-up regarding interview",
+      "body": "Just checking whether you are available for a follow-up discussion this week.",
+      "category": "followup",
+      "expected_action": {
+        "action_type": "reply_email"
+      }
+    }
+  ]
+}

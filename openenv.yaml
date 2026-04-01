@@ -1,0 +1,26 @@
+name: inboxpilot-openenv
+version: 0.1.0
+description: OpenEnv benchmark for email inbox management and task automation.
+
+entrypoint:
+  api: app.main:app
+  inference: inference.py
+
+tasks:
+  - name: easy
+    file: data/task_easy.json
+  - name: medium
+    file: data/task_medium.json
+  - name: hard
+    file: data/task_hard.json
+
+evaluation:
+  grader: app.graders:grade_task
+  metric: normalized_score
+
+environment:
+  type: api
+  endpoints:
+    reset: /reset
+    step: /step
+    state: /state

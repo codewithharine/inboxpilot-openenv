@@ -1,0 +1,61 @@
+{
+  "task_id": "medium_001",
+  "task_name": "Priority and Escalation Handling",
+  "description": "Handle a realistic inbox with urgent, security, finance, and customer-related emails.",
+  "max_steps": 12,
+  "emails": [
+    {
+      "email_id": "mail_101",
+      "sender": "security@company.com",
+      "subject": "Suspicious Login Attempt Detected",
+      "body": "A suspicious login attempt was detected from an unknown location. Please review immediately.",
+      "category": "security",
+      "expected_action": {
+        "action_type": "escalate_email",
+        "to_team": "security"
+      }
+    },
+    {
+      "email_id": "mail_102",
+      "sender": "customer@shopnow.com",
+      "subject": "Extremely disappointed with your service",
+      "body": "I still have not received my refund after 10 days. This is unacceptable.",
+      "category": "support",
+      "expected_action": {
+        "action_type": "reply_email"
+      }
+    },
+    {
+      "email_id": "mail_103",
+      "sender": "finance@vendor.com",
+      "subject": "Invoice Payment Overdue",
+      "body": "This is a reminder that invoice #4821 is overdue by 5 days.",
+      "category": "finance",
+      "expected_action": {
+        "action_type": "label_email",
+        "label": "finance"
+      }
+    },
+    {
+      "email_id": "mail_104",
+      "sender": "manager@company.com",
+      "subject": "Need client deck before meeting",
+      "body": "Please share the revised client deck before 3 PM today.",
+      "category": "urgent",
+      "expected_action": {
+        "action_type": "label_email",
+        "label": "urgent"
+      }
+    },
+    {
+      "email_id": "mail_105",
+      "sender": "promo@superoffers.com",
+      "subject": "Claim your cashback now!",
+      "body": "Click this exclusive link now to claim your cashback.",
+      "category": "spam",
+      "expected_action": {
+        "action_type": "archive_email"
+      }
+    }
+  ]
+}
